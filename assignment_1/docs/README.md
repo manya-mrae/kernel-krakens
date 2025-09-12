@@ -41,7 +41,7 @@
             5. Payment
                 5.1 Attributes: paymentID, amount, paymentMethod (Cash, Card, Swish, etc.)
                 5.2 Methods: processPayment()
-
+-----------------------
 2. Object diagram:
     Meaning:
         An Object diagram in UML shows a snapshot of object (instance of a class) at a particular moment in time and how they are linked.
@@ -63,7 +63,7 @@
             The order contains two menu items: Cappuccino and Croissant.
             The order belongs to Category: Coffee and Category: Pastry.
             Payment is made by Swish.
-
+-----------------------
 3. Sequence diagram:
     Meaning:
         A sequence diagram is a UML diagram that shows how objects interact over time by exchanging messages.
@@ -84,7 +84,7 @@
     Example Situation:
         Alice orders a Cappuccino at the café.
         The system creates an order, adds the item, calculates the total, and processes the payment.
-
+------------------------
 4. Use case diagram:
     Meaning:
         A use case diagram is a UML diagram that shows the functional requirements of a system from the perspective of users (actors).
@@ -120,8 +120,34 @@
             Payment System ↔ Make Payment
             Barista → Prepare Order, Serve Order
             Place Order includes Make Payment
+-------------------------
+5. Activity diagram
+    Meaning:
+        An Activity diagram is a UML diagram that represents the workflow or a process flow of a system. It shows sequences of activities and decisions/branches in the process. It is like a flowchart but specially used for modeling system behavior.
 
-5. Activity diagram 
+    Purpose:
+        1. To describe how a process works step by step.
+        2. To visualize business workflows or use case flows.
+        3. To identify parallel activities and decision points.
+        4. To help developers and stakeholders understand process logic clearly.
+
+    Contents:
+        1. Start node(Solid black circle)
+        2. Activities(Rounded rectangles for steps)
+        3. Decisions/Branches (Diamond shapes)
+        4. Arrows(Showing flow)
+        5. End node(Black circle inside a ring) 
+        6. Swimlanes(Optional)→ To show responsibility of different actors 
+
+    Example situation:
+        1. Customer enters café system.
+        2. Browses menu → Places order.
+        3. System calculates total.
+        4. Customer makes payment (if successful → order confirmed, else → retry).
+        5. Barista prepares and serves the order.
+        6. Process ends.
+
+
 
 
 
