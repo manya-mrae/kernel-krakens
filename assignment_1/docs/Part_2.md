@@ -132,18 +132,18 @@
 
 # 5. Relations:
 
-### 5.1 Customer ↔ Order:
+### 5.1 Customer <-> Order:
 
 - 1-to-many (one customer can have many orders).
 
-### 5.2 Order ↔ OrderItem
+### 5.2 Order <-> OrderItem
 
 - 1-to-many (an order has many items).
 
-### 5.3 OrderItem ↔ MenuItem
+### 5.3 OrderItem <-> MenuItem
 
 - many-to-1 (each order item references a menu item).
 
-### 5.4 Order ↔ Payment
+### 5.4 Order <-> Payment
 
 - 1-to-1 (each order has one payment).
