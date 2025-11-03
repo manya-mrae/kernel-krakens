@@ -6,6 +6,7 @@ Behavioral: Strategy
 
 # Factory Method Pattern (Creational)
 ### UML Diagram
+![UML Diagram](./diagrams/factory-diagram.png)
 
 
 ### How the Pattern Works:
