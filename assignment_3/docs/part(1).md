@@ -6,7 +6,7 @@ Behavioral: Strategy
 
 # Factory Method Pattern (Creational)
 ### UML Diagram
-(paste here)
+
 
 ### How the Pattern Works:
 The factory pattern is a way to create objects without using "new" directly in many places.
