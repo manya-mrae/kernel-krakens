@@ -5,7 +5,7 @@ import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.List;
 
-import com.sleepyhollow.pricing.*; // Import pricing strategy classes
+import com.sleepyhollow.pricing.*;
 
 public class Hotel {
     private String name;
@@ -33,7 +33,11 @@ public class Hotel {
     public List<Booking> getBookings() {
         return bookings;
     }
-    
+
+    /**
+     * Creates a new booking.
+     */
+
     public Booking createBooking(Guest guest, Room room, LocalDate checkIn, LocalDate checkOut) {
         if (checkIn.isAfter(checkOut) || checkIn.isBefore(LocalDate.now())) {
             throw new IllegalArgumentException("Invalid dates");
@@ -44,7 +48,6 @@ public class Hotel {
         
         Booking booking = new Booking(guest, room, checkIn, checkOut);
         
-        // <-- FIXED calculatePrice using Strategy Pattern -->
         double price = calculatePrice(booking);
         booking.setTotalPrice(price);
         
@@ -57,6 +60,10 @@ public class Hotel {
         return booking;
     }
     
+    /**
+     * Confirms a booking.
+     */
+
     public void confirmBooking(Booking booking) {
         if (booking.getStatus().equals("PENDING")) {
             booking.setStatus("CONFIRMED");
@@ -74,7 +81,11 @@ public class Hotel {
             throw new IllegalStateException("Booking already completed");
         }
     }
-    
+
+    /**
+     * Checks in a guest.
+     */
+
     public void checkIn(Booking booking) {
         if (booking.getStatus().equals("CONFIRMED")) {
             if (!booking.getCheckInDate().equals(LocalDate.now())) {
@@ -94,7 +105,11 @@ public class Hotel {
             throw new IllegalStateException("Booking already completed");
         }
     }
-    
+
+    /**
+     * Checks out a guest.
+     */
+
     public void checkOut(Booking booking) {
         if (booking.getStatus().equals("CHECKED_IN")) {
             booking.setStatus("CHECKED_OUT");
@@ -112,7 +127,11 @@ public class Hotel {
             throw new IllegalStateException("Already checked out");
         }
     }
-    
+
+    /**
+     * Cancels a booking.
+     */
+
     public double cancelBooking(Booking booking) {
         double refundAmount = 0.0;
         
@@ -155,7 +174,7 @@ public class Hotel {
     }
     
     /**
-     * <-- FIXED PART: refactored calculatePrice using Strategy Pattern -->
+     * Calculates the total price for a booking.
      */
     public double calculatePrice(Booking booking) {
         List<PricingRule> rules = List.of(
@@ -167,7 +186,10 @@ public class Hotel {
         PricingEngine engine = new PricingEngine(rules);
         return engine.calculate(booking);
     }
-    
+
+    /**
+     * Checks if a room is available for given dates.
+     */
     public boolean isRoomAvailable(Room room, LocalDate checkIn, LocalDate checkOut) {
         for (Booking booking : bookings) {
             if (booking.getRoom().equals(room)) {
@@ -196,6 +218,9 @@ public class Hotel {
         System.out.println("[ACCOUNTING] " + message);
     }
     
+    /**
+     * Get all bookings for a specific guest.
+     */
     public List<Booking> getBookingsForGuest(Guest guest) {
         List<Booking> guestBookings = new ArrayList<>();
         for (Booking booking : bookings) {
@@ -204,6 +229,9 @@ public class Hotel {
         return guestBookings;
     }
     
+    /**
+     * Get all active (non-cancelled) bookings.
+     */
     public List<Booking> getActiveBookings() {
         List<Booking> active = new ArrayList<>();
         for (Booking booking : bookings) {
