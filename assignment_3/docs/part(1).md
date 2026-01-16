@@ -6,7 +6,7 @@ Behavioral: Strategy
 
 # Factory Method Pattern (Creational)
 ### UML Diagram
-*Can be found in diagram file*
+![Factory Method](../diagrams/Factory_pattern.png)
 
 
 ### How the Pattern Works:
@@ -19,28 +19,36 @@ The factory pattern solves the problem of creating objects in many different pla
 It lets us make objects in one place (the factory), so the code is easier to change and doesn’t depend on specific classes.
 
 ### Code snippet
-interface Drink { void prepare(); }
+```
+interface Drink { 
+    void prepare(); 
+}
 
-class Latte implements Drink { public void prepare() { System.out.println("Latte ready"); } }
-class BlackCoffee implements Drink { public void prepare() { System.out.println("Black Coffee ready"); } }
+class Latte implements Drink { 
+    public void prepare() { System.out.println("Latte ready"); } 
+}
+
+class BlackCoffee implements Drink { 
+    public void prepare() { System.out.println("Black Coffee ready"); } 
+}
 
 class DrinkFactory {
-static Drink create(String type) {
-return switch (type) {
-case "latte" -> new Latte();
-case "black" -> new BlackCoffee();
-default -> null;
-};
-}
+    static Drink create(String type) {
+        return switch (type) {
+            case "latte" -> new Latte();
+            case "black" -> new BlackCoffee();
+            default -> null;
+        };
+    }
 }
 
 public class FactoryDemo {
-public static void main(String[] args) {
-Drink drink = DrinkFactory.create("latte");
-drink.prepare();
+    public static void main(String[] args) {
+        Drink drink = DrinkFactory.create("latte");
+        drink.prepare();
+    }
 }
-}
-
+```
 
 ### Real-World Example
 A real world example could be a coffee machine.
@@ -56,29 +64,37 @@ When we choose the drink type, we can just press a button, and the machine (fact
 
 # Adapter Method Pattern (Behavioral)
 ### UML Diagram
-*Can be found in diagram file*
+![Adapter Pattern](../diagrams/adapter_pattern.png)
 
 ### How the Pattern Works:
 The Adapter pattern helps objects with different (or incompatible) interfaces to work together.
 It acts like a bridge, converting one object’s interface into the one the client expects.
 
 ### Code snippet
-interface MediaPlayer { void play(String file); }
+```
+interface MediaPlayer { 
+    void play(String file); 
+}
 
-class Mp4Player { void playMp4(String f) { System.out.println("Playing " + f); } }
+class Mp4Player { 
+    void playMp4(String f) { System.out.println("Playing " + f); } 
+}
 
 class MediaAdapter implements MediaPlayer {
-private final Mp4Player player = new Mp4Player();
-public void play(String file) { player.playMp4(file); }
+    private final Mp4Player player = new Mp4Player();
+    
+    public void play(String file) { 
+        player.playMp4(file); 
+    }
 }
 
 public class AdapterDemo {
-public static void main(String[] args) {
-MediaPlayer mp = new MediaAdapter();
-mp.play("video.mp4");
+    public static void main(String[] args) {
+        MediaPlayer mp = new MediaAdapter();
+        mp.play("video.mp4");
+    }
 }
-}
-
+```
 
 ### Problem It Solves
 Sometimes we have a class that does what we need but its interface doesn’t match what your program expects. Instead of rewriting or changing the class, we can create an adapter.
@@ -97,33 +113,42 @@ If laptop charger uses a European plug, but the wall socket is for example UK ty
 
 # Adapter Method Pattern (Behavioral)
 ### UML Diagram
-*Can be found in diagram file*
+![Strategy Pattern](../diagrams/strategy_pattern.png)
 
 ### How the Pattern Works:
 The Strategy pattern lets an object change its behavior by using different strategies.
 It makes it easy to swap how something works without changing the main code.
 
 ### Code snippet
-interface Payment { void pay(); }
+```
+interface Payment { 
+    void pay(); 
+}
 
-class Swish implements Payment { public void pay() { System.out.println("Paid with Swish"); } }
-class Revolut implements Payment { public void pay() { System.out.println("Paid with Revolut"); } }
+class Swish implements Payment { 
+    public void pay() { System.out.println("Paid with Swish"); } 
+}
+
+class Revolut implements Payment { 
+    public void pay() { System.out.println("Paid with Revolut"); } 
+}
 
 class PaymentContext {
-private Payment method;
-void setMethod(Payment m) { method = m; }
-void execute() { method.pay(); }
+    private Payment method;
+    
+    void setMethod(Payment m) { method = m; }
+    
+    void execute() { method.pay(); }
 }
 
 public class StrategyDemo {
-public static void main(String[] args) {
-PaymentContext c = new PaymentContext();
-c.setMethod(new Swish());
-c.execute();
+    public static void main(String[] args) {
+        PaymentContext c = new PaymentContext();
+        c.setMethod(new Swish());
+        c.execute();
+    }
 }
-}
-
-
+```
 ### Problem It Solves
 When we have several ways to perform an action (like different sorting or payment methods), and we want to switch between them without modifying the main class.
 
