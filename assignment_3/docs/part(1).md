@@ -62,9 +62,9 @@ When we choose the drink type, we can just press a button, and the machine (fact
 1. When object creation is simple.
 2. When we don’t expect new subclasses.
 
-# Adapter Method Pattern (Behavioral)
+# Adapter Method (Behavioral)
 ### UML Diagram
-![Adapter Pattern](../diagrams/adapter_method.png)
+![Adapter Pattern](../diagrams/Adapter_method.png)
 
 ### How the Pattern Works:
 The Adapter pattern helps objects with different (or incompatible) interfaces to work together.
@@ -111,9 +111,9 @@ If laptop charger uses a European plug, but the wall socket is for example UK ty
 1. When you can modify the source code directly - no need for an adapter.
 2. When too many adapters make the design confusing and hard to maintain.
 
-# Adapter Method Pattern (Behavioral)
+# Strategy Pattern (Behavioral)
 ### UML Diagram
-![Strategy Pattern](../diagrams/strategy_method.png)
+![Strategy Pattern](../diagrams/Strategy_method.png)
 
 ### How the Pattern Works:
 The Strategy pattern lets an object change its behavior by using different strategies.
