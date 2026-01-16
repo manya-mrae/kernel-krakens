@@ -6,7 +6,7 @@ Behavioral: Strategy
 
 # Factory Method Pattern (Creational)
 ### UML Diagram
-![Factory Method](../diagrams/Factory_pattern.png)
+![Factory Method](../diagrams/Factory_method.png)
 
 
 ### How the Pattern Works:
@@ -64,7 +64,7 @@ When we choose the drink type, we can just press a button, and the machine (fact
 
 # Adapter Method Pattern (Behavioral)
 ### UML Diagram
-![Adapter Pattern](../diagrams/adapter_pattern.png)
+![Adapter Pattern](../diagrams/adapter_method.png)
 
 ### How the Pattern Works:
 The Adapter pattern helps objects with different (or incompatible) interfaces to work together.
@@ -113,7 +113,7 @@ If laptop charger uses a European plug, but the wall socket is for example UK ty
 
 # Adapter Method Pattern (Behavioral)
 ### UML Diagram
-![Strategy Pattern](../diagrams/strategy_pattern.png)
+![Strategy Pattern](../diagrams/strategy_method.png)
 
 ### How the Pattern Works:
 The Strategy pattern lets an object change its behavior by using different strategies.
